@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Журнал вызовов — Скорая 03 (ЛР6)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">+</span>
+        <span>
+          <strong>Скорая 03</strong>
+          <small>журнал вызовов</small>
+        </span>
+      </div>
+      <span class="tag">ЛР6 · JS + DOM</span>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="page-head">
+      <h1>Журнал вызовов</h1>
+      <p>Вызовы хранятся в массиве JavaScript и отображаются на странице через DOM API.</p>
+    </div>
+
+    <section class="stats" aria-label="Сводка по вызовам">
+      <div class="stat">
+        <span>Всего вызовов</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat">
+        <span>Новые</span>
+        <strong id="stat-new">0</strong>
+      </div>
+      <div class="stat">
+        <span>В работе</span>
+        <strong id="stat-progress">0</strong>
+      </div>
+      <div class="stat">
+        <span>Завершены</span>
+        <strong id="stat-done">0</strong>
+      </div>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <div class="section-head">
+        <h2 id="list-title">Вызовы за смену</h2>
+        <span id="list-count" class="muted"></span>
+      </div>
+      <div id="calls-list" class="calls-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

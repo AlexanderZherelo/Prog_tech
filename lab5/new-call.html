@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Скорая 03 — регистрация нового вызова. Прототип рабочего места диспетчера скорой помощи.">
+  <title>Регистрация вызова — Скорая 03</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231366d6'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="index.html" aria-label="Скорая 03 — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Скорая 03</strong>
+          <small>диспетчерская служба</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">Дашборд</a>
+        <a class="nav__link is-active" href="calls.html" aria-current="true">Вызовы</a>
+        <a class="nav__link" href="brigades.html">Бригады</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a class="btn btn--primary btn--sm" href="new-call.html">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Новый вызов
+        </a>
+        <div class="user">
+          <span class="user__avatar" aria-hidden="true">АИ</span>
+          <span class="user__info">
+            <strong>Иванова А. С.</strong>
+            <small>Диспетчер · смена 08:00–20:00</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Новый вызов</span>
+          <h1>Регистрация вызова</h1>
+          <p class="lead">Заполните карточку обращения. После регистрации вызов появится в журнале со статусом «Новый», и ему можно будет назначить бригаду.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--ghost" href="calls.html">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Вернуться к журналу
+          </a>
+        </div>
+      </div>
+
+      <form class="form-layout" action="calls.html" method="get">
+        <div class="form-stack">
+          <section class="card" aria-labelledby="call-main-title">
+            <div class="card__head card__head--start">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h2 class="card__title" id="call-main-title">Повод и обстоятельства</h2>
+                <p class="card__subtitle">Куда направить бригаду и насколько срочен вызов</p>
+              </div>
+            </div>
+
+            <div class="card__body">
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label class="field__label" for="address">Адрес <span class="required" aria-hidden="true">*</span></label>
+                  <input class="field__control" id="address" name="address" type="text" placeholder="Город, улица, дом, квартира, подъезд" autocomplete="street-address" required aria-describedby="address-hint">
+                  <p class="field__hint" id="address-hint">Укажите ориентир, если к дому сложно подъехать.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reason">Повод вызова <span class="required" aria-hidden="true">*</span></label>
+                  <select class="field__control" id="reason" name="reason" required>
+                    <option value="" selected disabled>Выберите повод</option>
+                    <option>Боль в груди</option>
+                    <option>Затруднённое дыхание</option>
+                    <option>Потеря сознания</option>
+                    <option>ДТП, несколько пострадавших</option>
+                    <option>Травма</option>
+                    <option>Отравление</option>
+                    <option>Высокая температура</option>
+                    <option>Другое</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="phone">Контактный телефон <span class="required" aria-hidden="true">*</span></label>
+                  <input class="field__control" id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required aria-describedby="phone-hint">
+                  <p class="field__hint" id="phone-hint">Номер, с которого поступил звонок.</p>
+                </div>
+
+                <fieldset class="field field--full priority-fieldset">
+                  <legend class="field__label">Приоритет вызова <span class="required" aria-hidden="true">*</span></legend>
+                  <div class="priority-options">
+                    <label class="priority-option priority-option--red">
+                      <input type="radio" name="priority" value="1" required>
+                      <span class="priority-option__text">
+                        <strong>Экстренный · 1</strong>
+                        <small>Угроза жизни, выезд немедленно</small>
+                      </span>
+                    </label>
+                    <label class="priority-option priority-option--amber">
+                      <input type="radio" name="priority" value="2">
+                      <span class="priority-option__text">
+                        <strong>Срочный · 2</strong>
+                        <small>Помощь нужна в течение 20 минут</small>
+                      </span>
+                    </label>
+                    <label class="priority-option priority-option--blue">
+                      <input type="radio" name="priority" value="3">
+                      <span class="priority-option__text">
+                        <strong>Неотложный · 3</strong>
+                        <small>Состояние стабильно, выезд плановый</small>
+                      </span>
+                    </label>
+                  </div>
+                  <p class="field__hint">Приоритет можно уточнить после разговора с заявителем.</p>
+                </fieldset>
+
+                <div class="field field--full">
+                  <label class="field__label" for="notes">Обстоятельства вызова</label>
+                  <textarea class="field__control" id="notes" name="notes" rows="4" placeholder="Что произошло, кто находится рядом, есть ли угроза жизни..."></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="patient-title">
+            <div class="card__head card__head--start">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h2 class="card__title" id="patient-title">Пациент</h2>
+                <p class="card__subtitle">Данные, если заявитель может их сообщить</p>
+              </div>
+            </div>
+
+            <div class="card__body">
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label class="field__label" for="patient-name">ФИО пациента</label>
+                  <input class="field__control" id="patient-name" name="patient_name" type="text" placeholder="Фамилия, имя, отчество" autocomplete="name">
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="birth-date">Дата рождения</label>
+                  <input class="field__control" id="birth-date" name="birth_date" type="date">
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="sex">Пол</label>
+                  <select class="field__control" id="sex" name="sex">
+                    <option value="" selected>Не указан</option>
+                    <option>Мужской</option>
+                    <option>Женский</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="form-aside stack" aria-label="Справочная информация">
+          <section class="card" aria-labelledby="after-title">
+            <div class="card__head">
+              <h2 class="card__title" id="after-title">После регистрации</h2>
+            </div>
+            <ol class="steps">
+              <li>
+                <span class="steps__num" aria-hidden="true">1</span>
+                <span>Вызов появится в журнале со статусом «Новый».</span>
+              </li>
+              <li>
+                <span class="steps__num" aria-hidden="true">2</span>
+                <span>Диспетчер назначает свободную бригаду с учётом приоритета и близости к адресу.</span>
+              </li>
+              <li>
+                <span class="steps__num" aria-hidden="true">3</span>
+                <span>Бригада получает вызов в мобильном приложении и подтверждает выезд.</span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card" aria-labelledby="tips-title">
+            <div class="card__head">
+              <h2 class="card__title" id="tips-title">Памятка диспетчера</h2>
+            </div>
+            <ul class="tips">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>
+                <span>Уточните точный адрес, подъезд и ориентир.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>
+                <span>Спросите, есть ли угроза жизни и пострадавшие.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>
+                <span>Зафиксируйте контактный телефон заявителя.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>
+                <span>Не завершайте разговор до подтверждения вызова.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="duty-title">
+            <div class="card__head">
+              <h2 class="card__title" id="duty-title">На смене</h2>
+            </div>
+            <div class="card__body">
+              <div class="user">
+                <span class="user__avatar" aria-hidden="true">АИ</span>
+                <span class="user__info">
+                  <strong>Иванова А. С.</strong>
+                  <small>Диспетчер · рабочее место № 3</small>
+                  <small>Смена 08:00–20:00 · 15 декабря</small>
+                </span>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <div class="form-actions">
+          <p class="form-actions__note">Поля со звёздочкой обязательны. После отправки откроется журнал вызовов.</p>
+          <a class="btn btn--ghost btn--lg" href="calls.html">Отмена</a>
+          <button class="btn btn--primary btn--lg" type="submit">Зарегистрировать вызов</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Скорая 03 · Диспетчерская служба</span>
+      <span>Прототип · Лабораторная работа №5 (HTML, CSS)</span>
+    </div>
+  </footer>
+</body>
+</html>

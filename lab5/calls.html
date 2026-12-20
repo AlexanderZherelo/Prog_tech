@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Скорая 03 — журнал вызовов диспетчерской службы. Прототип рабочего места диспетчера.">
+  <title>Журнал вызовов — Скорая 03</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231366d6'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="index.html" aria-label="Скорая 03 — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Скорая 03</strong>
+          <small>диспетчерская служба</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">Дашборд</a>
+        <a class="nav__link is-active" href="calls.html" aria-current="page">Вызовы</a>
+        <a class="nav__link" href="brigades.html">Бригады</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a class="btn btn--primary btn--sm" href="new-call.html">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Новый вызов
+        </a>
+        <div class="user">
+          <span class="user__avatar" aria-hidden="true">АИ</span>
+          <span class="user__info">
+            <strong>Иванова А. С.</strong>
+            <small>Диспетчер · смена 08:00–20:00</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Журнал · смена 08:00–20:00</span>
+          <h1>Вызовы</h1>
+          <p class="lead">Все обращения, поступившие в службу «03» за текущие сутки. Найдите нужный вызов по номеру, адресу, статусу или бригаде.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--primary" href="new-call.html">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Новый вызов
+          </a>
+        </div>
+      </div>
+
+      <form class="card filters" action="calls.html" method="get" aria-label="Фильтры журнала вызовов">
+        <div class="field field--wide">
+          <label class="field__label" for="calls-search">Поиск по номеру или адресу</label>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input class="field__control" id="calls-search" name="q" type="search" placeholder="Например, 1042 или Ленина" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="calls-status">Статус</label>
+          <select class="field__control" id="calls-status" name="status">
+            <option value="" selected>Все статусы</option>
+            <option value="new">Новый</option>
+            <option value="waiting">Ожидает бригаду</option>
+            <option value="en-route">На выезде</option>
+            <option value="on-scene">На месте</option>
+            <option value="done">Завершён</option>
+            <option value="canceled">Отменён</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="calls-priority">Приоритет</label>
+          <select class="field__control" id="calls-priority" name="priority">
+            <option value="" selected>Все приоритеты</option>
+            <option value="1">Экстренный (1)</option>
+            <option value="2">Срочный (2)</option>
+            <option value="3">Неотложный (3)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="calls-brigade">Бригада</label>
+          <select class="field__control" id="calls-brigade" name="brigade">
+            <option value="" selected>Все бригады</option>
+            <option value="7">Бригада № 7</option>
+            <option value="9">Бригада № 9</option>
+            <option value="12">Бригада № 12</option>
+            <option value="14">Бригада № 14</option>
+            <option value="18">Бригада № 18</option>
+            <option value="21">Бригада № 21</option>
+            <option value="25">Бригада № 25</option>
+            <option value="30">Бригада № 30</option>
+            <option value="none">Не назначена</option>
+          </select>
+        </div>
+
+        <div class="filters__actions">
+          <button class="btn btn--primary" type="submit">Найти</button>
+          <a class="btn btn--ghost" href="calls.html">Сбросить</a>
+        </div>
+      </form>
+
+      <section class="card" aria-labelledby="journal-title">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title" id="journal-title">Вызовы за смену</h2>
+            <p class="card__subtitle">15 декабря · 08:00–20:00</p>
+          </div>
+          <span class="card__meta">Обновлено в 12:20</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table--journal">
+            <thead>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col">Время</th>
+                <th scope="col">Адрес</th>
+                <th scope="col">Повод</th>
+                <th scope="col">Приоритет</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Бригада</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-id">№ 1042</td>
+                <td class="cell-time">12:14</td>
+                <td class="cell-address"><strong>ул. Ленина, 14, кв. 25</strong></td>
+                <td>Боль в груди</td>
+                <td><span class="badge badge--red">Экстренный (1)</span></td>
+                <td><span class="badge badge--teal">На месте</span></td>
+                <td class="cell-nowrap">Бригада № 12</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1041</td>
+                <td class="cell-time">12:07</td>
+                <td class="cell-address"><strong>пр-т Мира, 5, кв. 8</strong></td>
+                <td>Затруднённое дыхание</td>
+                <td><span class="badge badge--red">Экстренный (1)</span></td>
+                <td><span class="badge badge--violet">На выезде</span></td>
+                <td class="cell-nowrap">Бригада № 7</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1040</td>
+                <td class="cell-time">11:52</td>
+                <td class="cell-address"><strong>ул. Гагарина, 17</strong></td>
+                <td>ДТП, несколько пострадавших</td>
+                <td><span class="badge badge--red">Экстренный (1)</span></td>
+                <td><span class="badge badge--violet">На выезде</span></td>
+                <td class="cell-nowrap">Бригада № 14</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1039</td>
+                <td class="cell-time">11:40</td>
+                <td class="cell-address"><strong>ул. Садовая, 32, кв. 4</strong></td>
+                <td>Потеря сознания</td>
+                <td><span class="badge badge--red">Экстренный (1)</span></td>
+                <td><span class="badge badge--teal">На месте</span></td>
+                <td class="cell-nowrap">Бригада № 9</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1038</td>
+                <td class="cell-time">11:26</td>
+                <td class="cell-address"><strong>ул. Кирова, 9, кв. 61</strong></td>
+                <td>Высокая температура</td>
+                <td><span class="badge badge--blue">Неотложный (3)</span></td>
+                <td><span class="badge badge--blue">Новый</span></td>
+                <td class="cell-muted cell-nowrap">Не назначена</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1037</td>
+                <td class="cell-time">11:18</td>
+                <td class="cell-address"><strong>ул. Победы, 3, кв. 12</strong></td>
+                <td>Травма ноги</td>
+                <td><span class="badge badge--amber">Срочный (2)</span></td>
+                <td><span class="badge badge--amber">Ожидает бригаду</span></td>
+                <td class="cell-muted cell-nowrap">Не назначена</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1036</td>
+                <td class="cell-time">11:02</td>
+                <td class="cell-address"><strong>ул. Северная, 48, кв. 19</strong></td>
+                <td>Отравление</td>
+                <td><span class="badge badge--amber">Срочный (2)</span></td>
+                <td><span class="badge badge--blue">Новый</span></td>
+                <td class="cell-muted cell-nowrap">Не назначена</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1035</td>
+                <td class="cell-time">10:47</td>
+                <td class="cell-address"><strong>ул. Чехова, 21, кв. 7</strong></td>
+                <td>Боль в животе</td>
+                <td><span class="badge badge--amber">Срочный (2)</span></td>
+                <td><span class="badge badge--green">Завершён</span></td>
+                <td class="cell-nowrap">Бригада № 21</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1034</td>
+                <td class="cell-time">10:31</td>
+                <td class="cell-address"><strong>ул. Молодёжная, 6, кв. 102</strong></td>
+                <td>Головокружение, высокое давление</td>
+                <td><span class="badge badge--blue">Неотложный (3)</span></td>
+                <td><span class="badge badge--green">Завершён</span></td>
+                <td class="cell-nowrap">Бригада № 18</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1033</td>
+                <td class="cell-time">10:12</td>
+                <td class="cell-address"><strong>ул. Школьная, 2 (школа № 4)</strong></td>
+                <td>Обморок у ребёнка</td>
+                <td><span class="badge badge--red">Экстренный (1)</span></td>
+                <td><span class="badge badge--green">Завершён</span></td>
+                <td class="cell-nowrap">Бригада № 25</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1032</td>
+                <td class="cell-time">09:55</td>
+                <td class="cell-address"><strong>ул. Заречная, 11, кв. 3</strong></td>
+                <td>Приступ эпилепсии</td>
+                <td><span class="badge badge--red">Экстренный (1)</span></td>
+                <td><span class="badge badge--green">Завершён</span></td>
+                <td class="cell-nowrap">Бригада № 12</td>
+              </tr>
+              <tr>
+                <td class="cell-id">№ 1031</td>
+                <td class="cell-time">09:40</td>
+                <td class="cell-address"><strong>ул. Лесная, 8, кв. 15</strong></td>
+                <td>Аллергическая реакция</td>
+                <td><span class="badge badge--amber">Срочный (2)</span></td>
+                <td><span class="badge badge--gray">Отменён</span></td>
+                <td class="cell-muted cell-nowrap">Не назначена</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card__foot">
+          <span class="card__meta">Показано 1–12 из 30 вызовов</span>
+          <nav class="pagination" aria-label="Страницы журнала">
+            <span class="pagination__link is-disabled" aria-hidden="true">←</span>
+            <a class="pagination__link is-active" href="calls.html" aria-current="page">1</a>
+            <a class="pagination__link" href="calls.html?page=2" aria-label="Страница 2">2</a>
+            <a class="pagination__link" href="calls.html?page=3" aria-label="Страница 3">3</a>
+            <a class="pagination__link" href="calls.html?page=2" aria-label="Следующая страница">→</a>
+          </nav>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Скорая 03 · Диспетчерская служба</span>
+      <span>Прототип · Лабораторная работа №5 (HTML, CSS)</span>
+    </div>
+  </footer>
+</body>
+</html>

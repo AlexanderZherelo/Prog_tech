@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Скорая 03 — веб-приложение диспетчерской службы: вызовы, бригады, база данных.">
+  <title>Скорая 03 — диспетчерская служба</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231366d6'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#/dashboard" aria-label="Скорая 03 — на дашборд">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Скорая 03</strong>
+          <small>диспетчерская служба</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#/dashboard" data-route="dashboard">Дашборд</a>
+        <a class="nav__link" href="#/calls" data-route="calls">Вызовы</a>
+        <a class="nav__link" href="#/brigades" data-route="brigades">Бригады</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="btn btn--primary btn--sm js-new-call" type="button">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Новый вызов
+        </button>
+        <div class="user">
+          <span class="user__avatar" aria-hidden="true">АИ</span>
+          <span class="user__info">
+            <strong>Иванова А. С.</strong>
+            <small>Диспетчер · смена 08:00–20:00</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+
+      <!-- ============ Дашборд ============ -->
+      <section class="view" data-view="dashboard" aria-labelledby="dashboard-title">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Смена 08:00–20:00 · 15 декабря 2026</span>
+            <h1 id="dashboard-title">Сводка диспетчера</h1>
+            <p class="lead">Оперативная обстановка по городу: активные вызовы, занятость бригад и последние события смены.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--secondary" href="#/calls">Журнал вызовов</a>
+            <button class="btn btn--primary js-new-call" type="button">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Новый вызов
+            </button>
+          </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Ключевые показатели смены">
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Активные вызовы</span>
+              <span class="stat__icon stat__icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.6l1.3 3.9-2 1.4a12.5 12.5 0 0 0 6.7 6.7l1.4-2 3.9 1.3v2.6a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
+              </span>
+            </div>
+            <p class="stat__value" id="statActive">—</p>
+            <p class="stat__hint" id="statActiveHint">Загрузка данных…</p>
+          </article>
+
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Свободные бригады</span>
+              <span class="stat__icon stat__icon--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+            </div>
+            <p class="stat__value"><span id="statFree">—</span> <small id="statFreeTotal"></small></p>
+            <p class="stat__hint" id="statFreeHint">Готовы к немедленному выезду</p>
+          </article>
+
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Среднее время выполнения</span>
+              <span class="stat__icon stat__icon--teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 1.9"/></svg>
+              </span>
+            </div>
+            <p class="stat__value" id="statAvg">—</p>
+            <p class="stat__hint" id="statAvgHint">По завершённым вызовам смены</p>
+          </article>
+
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Завершено за смену</span>
+              <span class="stat__icon stat__icon--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>
+              </span>
+            </div>
+            <p class="stat__value" id="statDone">—</p>
+            <p class="stat__hint" id="statDoneHint">—</p>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="card" aria-labelledby="active-calls-title">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title" id="active-calls-title">Активные вызовы</h2>
+                <p class="card__subtitle" id="activeCallsSubtitle">Загрузка…</p>
+              </div>
+              <a class="link-more" href="#/calls">
+                Все вызовы
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--dashboard">
+                <thead>
+                  <tr>
+                    <th scope="col">Вызов</th>
+                    <th scope="col">Адрес и повод</th>
+                    <th scope="col">Приоритет</th>
+                    <th scope="col">Статус</th>
+                    <th scope="col">Бригада</th>
+                  </tr>
+                </thead>
+                <tbody id="activeCallsBody">
+                  <tr><td colspan="5" class="table-empty">Загрузка…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="stack" aria-label="Дополнительная сводка">
+            <section class="card" aria-labelledby="busy-brigades-title">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" id="busy-brigades-title">Бригады на выезде</h2>
+                  <p class="card__subtitle" id="busyBrigadesSubtitle">Загрузка…</p>
+                </div>
+                <a class="link-more" href="#/brigades">
+                  Все бригады
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+              <ul class="mini-list" id="dashboardBrigades"></ul>
+              <div class="card__foot">
+                <span class="card__meta" id="freeBrigadesList">—</span>
+                <a class="link-more" href="#/brigades">Подробнее</a>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="events-title">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" id="events-title">Последние события</h2>
+                  <p class="card__subtitle">Хронология смены</p>
+                </div>
+              </div>
+              <ol class="timeline" id="eventsList"></ol>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ Вызовы ============ -->
+      <section class="view" data-view="calls" aria-labelledby="calls-title" hidden>
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Журнал · смена 08:00–20:00</span>
+            <h1 id="calls-title">Вызовы</h1>
+            <p class="lead">Все обращения, поступившие в службу «03» за смену. Найдите нужный вызов, откройте карточку и переведите его в следующий статус.</p>
+          </div>
+          <div class="page-head__actions">
+            <button class="btn btn--primary js-new-call" type="button">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Новый вызов
+            </button>
+          </div>
+        </div>
+
+        <div class="card filters filters--calls" role="search" aria-label="Фильтры журнала вызовов">
+          <div class="field field--wide">
+            <label class="field__label" for="callsSearch">Поиск по номеру, адресу или поводу</label>
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input class="field__control" id="callsSearch" type="search" placeholder="Например, 1042, Ленина, боль в груди" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="statusFilter">Статус</label>
+            <select class="field__control" id="statusFilter">
+              <option value="all">Все статусы</option>
+            </select>
+          </div>
+
+          <div class="filters__actions">
+            <button class="btn btn--ghost" type="button" id="resetFilters">Сбросить</button>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="journal-title">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title" id="journal-title">Вызовы за смену</h2>
+              <p class="card__subtitle" id="callsMeta">15 декабря 2026 · 08:00–20:00</p>
+            </div>
+            <span class="card__meta" id="callsUpdated"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table--journal">
+              <thead>
+                <tr>
+                  <th scope="col">№</th>
+                  <th scope="col">Время</th>
+                  <th scope="col">Адрес</th>
+                  <th scope="col">Повод</th>
+                  <th scope="col">Приоритет</th>
+                  <th scope="col">Статус</th>
+                  <th scope="col">Бригада</th>
+                  <th scope="col">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="callsTableBody">
+                <tr><td colspan="8" class="table-empty">Загрузка…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card__foot">
+            <span class="card__meta" id="callsCount">—</span>
+            <span class="card__meta">Данные хранятся в SQLite</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ Бригады ============ -->
+      <section class="view" data-view="brigades" aria-labelledby="brigades-title" hidden>
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Смена 08:00–20:00 · 15 декабря 2026</span>
+            <h1 id="brigades-title">Бригады скорой помощи</h1>
+            <p class="lead">Состав, статус и текущая загрузка выездных бригад. Свободные бригады автоматически назначаются на вызов, взятый в работу.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--secondary" href="#/calls">Журнал вызовов</a>
+          </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Сводка по бригадам">
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Всего бригад</span>
+              <span class="stat__icon stat__icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 5.4a3 3 0 0 1 0 5.8"/><path d="M17.5 14.6A5.5 5.5 0 0 1 21 19"/></svg>
+              </span>
+            </div>
+            <p class="stat__value" id="brigadesTotal">—</p>
+            <p class="stat__hint">В смене 08:00–20:00</p>
+          </article>
+
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Свободны</span>
+              <span class="stat__icon stat__icon--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>
+              </span>
+            </div>
+            <p class="stat__value" id="brigadesFree">—</p>
+            <p class="stat__hint">Готовы к выезду прямо сейчас</p>
+          </article>
+
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Заняты на вызовах</span>
+              <span class="stat__icon stat__icon--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+            </div>
+            <p class="stat__value" id="brigadesBusy">—</p>
+            <p class="stat__hint">На выезде или уже на месте</p>
+          </article>
+
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Недоступны</span>
+              <span class="stat__icon stat__icon--gray" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9v6M14.5 9v6"/></svg>
+              </span>
+            </div>
+            <p class="stat__value" id="brigadesOff">—</p>
+            <p class="stat__hint">На базе по технической причине</p>
+          </article>
+        </section>
+
+        <div class="brigades-grid" id="brigadesGrid">
+          <p class="card__body muted">Загрузка…</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Скорая 03 · Диспетчерская служба</span>
+      <span>Учебный проект · HTML, CSS, JavaScript, Python, SQLite</span>
+    </div>
+  </footer>
+
+  <!-- Карточка вызова -->
+  <dialog id="callDialog" class="modal" aria-labelledby="callDialogTitle">
+    <div class="modal__head">
+      <div>
+        <span class="eyebrow" id="callDialogEyebrow">Карточка вызова</span>
+        <h2 class="modal__title" id="callDialogTitle">Вызов</h2>
+      </div>
+      <button class="icon-btn" type="button" id="closeCallDialog" aria-label="Закрыть карточку вызова">×</button>
+    </div>
+    <div class="modal__body" id="callDialogBody"></div>
+  </dialog>
+
+  <!-- Новый вызов -->
+  <dialog id="newCallDialog" class="modal" aria-labelledby="newCallTitle">
+    <form class="modal__form" id="newCallForm" novalidate>
+      <div class="modal__head">
+        <div>
+          <span class="eyebrow">Новый вызов</span>
+          <h2 class="modal__title" id="newCallTitle">Регистрация вызова</h2>
+        </div>
+        <button class="icon-btn" type="button" id="closeNewCallDialog" aria-label="Закрыть форму нового вызова">×</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="field">
+          <label class="field__label" for="newAddress">Адрес <span class="required" aria-hidden="true">*</span></label>
+          <input class="field__control" id="newAddress" name="address" type="text" placeholder="ул. Ленина, 14, кв. 25" autocomplete="street-address" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field__label" for="newReason">Повод вызова <span class="required" aria-hidden="true">*</span></label>
+            <select class="field__control" id="newReason" name="reason_id" required></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="newPriority">Приоритет <span class="required" aria-hidden="true">*</span></label>
+            <select class="field__control" id="newPriority" name="priority_id" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="newNotes">Обстоятельства вызова</label>
+          <textarea class="field__control" id="newNotes" name="notes" rows="3" placeholder="Что произошло, кто находится рядом, есть ли угроза жизни…"></textarea>
+        </div>
+
+        <p class="form-error" id="newCallError" role="alert" hidden></p>
+      </div>
+
+      <div class="modal__foot">
+        <button class="btn btn--ghost" type="button" id="cancelNewCall">Отмена</button>
+        <button class="btn btn--primary" type="submit" id="submitNewCall">Зарегистрировать вызов</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

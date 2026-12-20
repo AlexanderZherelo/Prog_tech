@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Скорая 03 — выездные бригады скорой помощи: состав, статус и текущая загрузка. Прототип рабочего места диспетчера.">
+  <title>Бригады — Скорая 03</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231366d6'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="index.html" aria-label="Скорая 03 — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Скорая 03</strong>
+          <small>диспетчерская служба</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">Дашборд</a>
+        <a class="nav__link" href="calls.html">Вызовы</a>
+        <a class="nav__link is-active" href="brigades.html" aria-current="page">Бригады</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a class="btn btn--primary btn--sm" href="new-call.html">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Новый вызов
+        </a>
+        <div class="user">
+          <span class="user__avatar" aria-hidden="true">АИ</span>
+          <span class="user__info">
+            <strong>Иванова А. С.</strong>
+            <small>Диспетчер · смена 08:00–20:00</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Смена 08:00–20:00 · 15 декабря</span>
+          <h1>Бригады скорой помощи</h1>
+          <p class="lead">Состав, статус и текущая загрузка выездных бригад. Свободные бригады готовы к назначению на новые вызовы.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--secondary" href="calls.html">Журнал вызовов</a>
+        </div>
+      </div>
+
+      <section class="stats-grid" aria-label="Сводка по бригадам">
+        <article class="stat">
+          <div class="stat__top">
+            <span class="stat__label">Всего бригад</span>
+            <span class="stat__icon stat__icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 5.4a3 3 0 0 1 0 5.8"/><path d="M17.5 14.6A5.5 5.5 0 0 1 21 19"/></svg>
+            </span>
+          </div>
+          <p class="stat__value">8</p>
+          <p class="stat__hint">2 реанимационные · 2 врачебные · 4 фельдшерские</p>
+        </article>
+
+        <article class="stat">
+          <div class="stat__top">
+            <span class="stat__label">Свободны</span>
+            <span class="stat__icon stat__icon--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>
+            </span>
+          </div>
+          <p class="stat__value">3</p>
+          <p class="stat__hint">Готовы к выезду прямо сейчас</p>
+        </article>
+
+        <article class="stat">
+          <div class="stat__top">
+            <span class="stat__label">Заняты на вызовах</span>
+            <span class="stat__icon stat__icon--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+            </span>
+          </div>
+          <p class="stat__value">4</p>
+          <p class="stat__hint">2 бригады в пути, 2 уже на месте</p>
+        </article>
+
+        <article class="stat">
+          <div class="stat__top">
+            <span class="stat__label">Недоступны</span>
+            <span class="stat__icon stat__icon--gray" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9v6M14.5 9v6"/></svg>
+            </span>
+          </div>
+          <p class="stat__value">1</p>
+          <p class="stat__hint">Бригада № 30 · техническая причина</p>
+        </article>
+      </section>
+
+      <form class="card filters filters--brigades" action="brigades.html" method="get" aria-label="Фильтры списка бригад">
+        <div class="field field--wide">
+          <label class="field__label" for="brigade-search">Поиск по номеру бригады</label>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input class="field__control" id="brigade-search" name="q" type="search" placeholder="Например, 12 или 21" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="brigade-type">Тип бригады</label>
+          <select class="field__control" id="brigade-type" name="type">
+            <option value="" selected>Все типы</option>
+            <option value="reanim">Реанимационная</option>
+            <option value="doctor">Врачебная</option>
+            <option value="feldsher">Фельдшерская</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="brigade-status">Статус</label>
+          <select class="field__control" id="brigade-status" name="status">
+            <option value="" selected>Все статусы</option>
+            <option value="free">Свободна</option>
+            <option value="en-route">На выезде</option>
+            <option value="on-scene">На месте</option>
+            <option value="off">Недоступна</option>
+          </select>
+        </div>
+
+        <div class="filters__actions">
+          <button class="btn btn--primary" type="submit">Применить</button>
+          <a class="btn btn--ghost" href="brigades.html">Сбросить</a>
+        </div>
+      </form>
+
+      <div class="brigades-grid">
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--reanim" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Реанимационная</span>
+                <h2 class="brigade__name">Бригада № 12</h2>
+              </div>
+            </div>
+            <span class="badge badge--teal">На месте</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 12">
+            <li><span class="crew__role">Врач-реаниматолог</span><span class="crew__name">Петров И. С.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Соколова М. А.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Григорьев А. П.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--busy">
+            <span class="brigade__assignment-label">Текущий вызов</span>
+            <p><a href="calls.html">№ 1042</a> · ул. Ленина, 14, кв. 25<br><span>Боль в груди · экстренный</span></p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              Ford Transit · А123ВС 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--reanim" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Реанимационная</span>
+                <h2 class="brigade__name">Бригада № 14</h2>
+              </div>
+            </div>
+            <span class="badge badge--violet">На выезде</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 14">
+            <li><span class="crew__role">Врач-реаниматолог</span><span class="crew__name">Волков С. А.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Морозова Н. И.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Захаров П. В.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--busy">
+            <span class="brigade__assignment-label">Текущий вызов</span>
+            <p><a href="calls.html">№ 1040</a> · ул. Гагарина, 17<br><span>ДТП, несколько пострадавших · экстренный</span></p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              Ford Transit · К901ТМ 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--doctor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Врачебная</span>
+                <h2 class="brigade__name">Бригада № 7</h2>
+              </div>
+            </div>
+            <span class="badge badge--violet">На выезде</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 7">
+            <li><span class="crew__role">Врач</span><span class="crew__name">Смирнова Е. В.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Кузнецов Д. О.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Фёдоров Н. Н.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--busy">
+            <span class="brigade__assignment-label">Текущий вызов</span>
+            <p><a href="calls.html">№ 1041</a> · пр-т Мира, 5, кв. 8<br><span>Затруднённое дыхание · экстренный</span></p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              Mercedes Sprinter · В456ОР 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--doctor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Врачебная</span>
+                <h2 class="brigade__name">Бригада № 9</h2>
+              </div>
+            </div>
+            <span class="badge badge--teal">На месте</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 9">
+            <li><span class="crew__role">Врач</span><span class="crew__name">Никитина О. С.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Орлов В. Д.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Лебедев И. И.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--busy">
+            <span class="brigade__assignment-label">Текущий вызов</span>
+            <p><a href="calls.html">№ 1039</a> · ул. Садовая, 32, кв. 4<br><span>Потеря сознания · экстренный</span></p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              ГАЗель Next · Е234КХ 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--feldsher" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Фельдшерская</span>
+                <h2 class="brigade__name">Бригада № 21</h2>
+              </div>
+            </div>
+            <span class="badge badge--green">Свободна</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 21">
+            <li><span class="crew__role">Старший фельдшер</span><span class="crew__name">Романова А. Н.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Белов К. С.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Тихонов С. П.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--free">
+            <span class="brigade__assignment-label">Статус</span>
+            <p>Свободна · готова к выезду</p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              ГАЗель Next · М567НР 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--feldsher" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Фельдшерская</span>
+                <h2 class="brigade__name">Бригада № 18</h2>
+              </div>
+            </div>
+            <span class="badge badge--green">Свободна</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 18">
+            <li><span class="crew__role">Старший фельдшер</span><span class="crew__name">Гусева Л. В.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Карпов Р. А.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Михайлов Е. Е.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--free">
+            <span class="brigade__assignment-label">Статус</span>
+            <p>Свободна · готова к выезду</p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              УАЗ Профи · Т812ВЕ 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--feldsher" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Фельдшерская</span>
+                <h2 class="brigade__name">Бригада № 25</h2>
+              </div>
+            </div>
+            <span class="badge badge--green">Свободна</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 25">
+            <li><span class="crew__role">Старший фельдшер</span><span class="crew__name">Зайцева И. М.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Павлов А. С.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Крылов Д. А.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--free">
+            <span class="brigade__assignment-label">Статус</span>
+            <p>Свободна · готова к выезду</p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              ГАЗель Next · Х340СС 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+
+        <article class="brigade card">
+          <div class="brigade__head">
+            <div class="brigade__identity">
+              <span class="brigade__icon brigade__icon--feldsher" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/><path d="M8 9.3v3.4M6.3 11h3.4"/></svg>
+              </span>
+              <div>
+                <span class="brigade__type">Фельдшерская</span>
+                <h2 class="brigade__name">Бригада № 30</h2>
+              </div>
+            </div>
+            <span class="badge badge--gray">Недоступна</span>
+          </div>
+
+          <ul class="crew" aria-label="Состав бригады № 30">
+            <li><span class="crew__role">Старший фельдшер</span><span class="crew__name">Егорова Т. П.</span></li>
+            <li><span class="crew__role">Фельдшер</span><span class="crew__name">Степанов М. Ю.</span></li>
+            <li><span class="crew__role">Водитель</span><span class="crew__name">Иванов А. А.</span></li>
+          </ul>
+
+          <div class="brigade__assignment brigade__assignment--off">
+            <span class="brigade__assignment-label">Статус</span>
+            <p>На базе · техническая неисправность автомобиля</p>
+          </div>
+
+          <div class="brigade__foot">
+            <span class="brigade__vehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>
+              УАЗ Профи · У178МК 77
+            </span>
+            <span>Смена 08:00–20:00</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Скорая 03 · Диспетчерская служба</span>
+      <span>Прототип · Лабораторная работа №5 (HTML, CSS)</span>
+    </div>
+  </footer>
+</body>
+</html>
